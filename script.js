@@ -90,7 +90,6 @@ const DISCORD_URL = 'https://discord.gg/GhzZVyDgCE';
 // ============================================================
 const playersEl = document.getElementById('players-online');
 const playersMaxEl = document.getElementById('players-max');
-const playersListEl = document.getElementById('players-list');
 const statusIndicator = document.getElementById('status-indicator');
 const statusText = document.getElementById('status-text');
 const motdEl = document.getElementById('server-motd');
@@ -117,7 +116,7 @@ function fetchJson(url) {
     });
 }
 
-function aplicarStatus({ online, atual, maximo, jogadores, motd, versao }) {
+function aplicarStatus({ online, atual, maximo, motd, versao }) {
     playersEl.textContent = online ? atual : '0';
     playersMaxEl.textContent = online ? `de ${maximo} vagas • jogando agora` : 'servidor offline';
     statusIndicator.className = 'status-badge ' + (online ? 'online' : 'offline');
@@ -126,38 +125,18 @@ function aplicarStatus({ online, atual, maximo, jogadores, motd, versao }) {
         ? (stripMinecraftFormatting(motd) || 'Eventos • Practice • Semi Anarquia')
         : 'Servidor offline ou em manutenção. Volte em breve!';
     versionEl.textContent = versao ? 'Versão: ' + versao : 'Java Edition';
-
-    playersListEl.innerHTML = '';
-    if (online && jogadores.length) {
-        jogadores.slice(0, 12).forEach(nome => {
-            const chip = document.createElement('span');
-            chip.className = 'player-chip';
-            chip.textContent = nome;
-            playersListEl.appendChild(chip);
-        });
-        if (jogadores.length > 12) {
-            const mais = document.createElement('span');
-            mais.className = 'player-chip';
-            mais.textContent = '+' + (jogadores.length - 12);
-            playersListEl.appendChild(mais);
-        }
-    }
 }
 
 async function atualizarStatus() {
     const t = Date.now(); // quebra cache do navegador/CDN
 
-    // 1) mcstatus.io: CORS *, cache de 60s, traz lista de jogadores
+    // 1) mcstatus.io: CORS *, cache de 60s
     try {
         const d = await fetchJson(`https://api.mcstatus.io/v2/status/java/${SERVER_IP}?t=${t}`);
-        const jogadores = Array.isArray(d.players?.list)
-            ? d.players.list.map(p => p.name_clean || p.name_raw || p.name).filter(Boolean)
-            : [];
         aplicarStatus({
             online: !!d.online,
             atual: d.players?.online ?? 0,
             maximo: d.players?.max ?? 20,
-            jogadores,
             motd: d.motd?.clean,
             versao: d.version?.name_clean || d.version?.name_raw
         });
@@ -168,12 +147,10 @@ async function atualizarStatus() {
     // 2) mcsrvstat.us com nocache
     try {
         const d = await fetchJson(`https://api.mcsrvstat.us/3/${SERVER_IP}?nocache=1&t=${t}`);
-        const jogadores = Array.isArray(d.players?.list) ? d.players.list.map(p => p.name).filter(Boolean) : [];
         aplicarStatus({
             online: !!d.online,
             atual: d.players?.online ?? 0,
             maximo: d.players?.max ?? 20,
-            jogadores,
             motd: Array.isArray(d.motd?.clean) ? d.motd.clean.join(' ') : d.motd?.clean,
             versao: d.version
         });
@@ -188,7 +165,6 @@ async function atualizarStatus() {
             online: !!d.online,
             atual: d.players?.now ?? 0,
             maximo: d.players?.max ?? 20,
-            jogadores: [],
             motd: d.motd,
             versao: ''
         });

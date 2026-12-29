@@ -385,33 +385,10 @@ body {
 .motd {
     color: #d5c3b2;
     font-size: 16px;
-    margin-bottom: 14px;
+    margin-bottom: 22px;
     min-height: 24px;
     max-width: 100%;
     white-space: pre-line;
-}
-
-.players-list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 7px;
-    margin-bottom: 20px;
-    min-height: 0;
-}
-
-.player-chip {
-    background: rgba(255, 184, 0, 0.1);
-    border: 1px solid rgba(255, 184, 0, 0.28);
-    color: #ffd46b;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 5px;
-}
-
-.players-list:empty {
-    display: none;
 }
 
 .ip-field {
