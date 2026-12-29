@@ -8,6 +8,10 @@ https://srnijika.github.io/flastmc/
 - **Practice** — duelos, arenas e ranking de PvP
 - **Semi Anarquia** — liberdade para construir e dominar com anti-cheat
 
+## Loja
+Tags disponíveis: **VIP** (R$ 14,90), **PRO** (R$ 29,90) e **MVP** (R$ 49,90), com badges visuais nas cores dos modelos enviados.
+O botão de cada tag abre o Discord para o jogador abrir um ticket e pagar via **PIX (Nubank)**.
+
 ## Recursos
 - **Contador de players em tempo real** via `api.mcstatus.io/v2/status/java/flastmc.xyz` (fallbacks: `mcsrvstat.us` e `mcapi.us`), atualizado a cada 15 segundos, exibindo apenas a quantidade e as vagas (sem nicks)
 - **Status online/offline**, MOTD e versão do servidor
@@ -19,12 +23,8 @@ https://srnijika.github.io/flastmc/
 
 Todas as configurações ficam no topo de `script.js`:
 
-1. **Links de pagamento das tags**: no array `TAGS`, substitua `checkoutUrl: null` pelo link real do seu checkout (Mercado Pago, PayPal, Stripe, etc.):
-   ```js
-   checkoutUrl: 'https://seu-link-de-pagamento.com/vip',
-   ```
-2. **Discord**: já configurado em `DISCORD_URL`.
-3. **Preços, nomes e benefícios**: edite diretamente cada objeto do array `TAGS`.
+1. **Discord**: já configurado em `DISCORD_URL` (convite usado pelos botões de pedido). Se quiser direcionar para um canal/ticket específico, troque esse link.
+2. **Preços, nomes, cores e benefícios das tags**: edite o array `TAGS` em `script.js`.
 
 ## Publicar alterações
 ```bash

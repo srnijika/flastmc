@@ -3,40 +3,34 @@
 // ============================================================
 const SERVER_IP = 'flastmc.xyz';
 
-// Links de checkout de cada tag.
-// Substitua pelo link real do seu Mercado Pago / PayPal / Stripe / Loja Integrada.
-// Se deixar null, abre um aviso de demonstração.
+// Tags da loja — pedidos feitos pelo Discord (PIX Nubank combinado no ticket).
 const TAGS = [
     {
         id: 'vip',
         name: 'VIP',
-        display: '[VIP]',
-        icon: '🥉',
-        color: '#38bdf8',
+        badgeClass: 'tag-badge--vip',
+        color: '#2ecc40',
         price: '14,90',
-        popular: false,
-        checkoutUrl: null,
+        popular: true,
         benefits: [
-            'Tag [VIP] no chat e no tablist',
-            'Acesso ao comando /fly no lobby',
+            'Tag [VIP] verde no chat e no tablist',
+            'Acesso ao /fly no lobby e /craft',
             '2 slots extras de casa/terreno',
             'Bônus de 20% em dinheiro do servidor',
             'Kit VIP diário'
         ]
     },
     {
-        id: 'vip-plus',
-        name: 'VIP+',
-        display: '[VIP+]',
-        icon: '🥈',
-        color: '#a855f7',
+        id: 'pro',
+        name: 'PRO',
+        badgeClass: 'tag-badge--pro',
+        color: '#2563eb',
         price: '29,90',
         popular: false,
-        checkoutUrl: null,
         benefits: [
             'Todos os benefícios do VIP',
-            'Tag [VIP+] colorida no chat',
-            'Acesso a /craft, /ec e /enderchest',
+            'Tag [PRO] azul no chat e no tablist',
+            'Acesso a /ec, /enderchest e /repair',
             '3 slots extras de casa/terreno',
             'Bônus de 35% em dinheiro do servidor',
             'Prioridade na fila de entrada'
@@ -45,39 +39,18 @@ const TAGS = [
     {
         id: 'mvp',
         name: 'MVP',
-        display: '[MVP]',
-        icon: '🥇',
-        color: '#ffb800',
+        badgeClass: 'tag-badge--mvp',
+        color: '#29b6f6',
         price: '49,90',
-        popular: true,
-        checkoutUrl: null,
+        popular: false,
         benefits: [
-            'Todos os benefícios do VIP+',
-            'Tag [MVP] em dourado no chat',
-            'Acesso a /repair e /feed',
+            'Todos os benefícios do PRO',
+            'Tag [MVP] azul-claro no chat e no tablist',
+            'Acesso a /feed e /nick',
             '5 slots extras de casa/terreno',
             'Bônus de 50% em dinheiro do servidor',
             'Partículas exclusivas e pet',
             'Acesso antecipado a novos modos'
-        ]
-    },
-    {
-        id: 'lendario',
-        name: 'LENDÁRIO',
-        display: '[LENDÁRIO]',
-        icon: '👑',
-        color: '#ff5a1f',
-        price: '89,90',
-        popular: false,
-        checkoutUrl: null,
-        benefits: [
-            'Todos os benefícios do MVP',
-            'Tag [LENDÁRIO] animada no chat',
-            'Efeito de entrada no servidor',
-            '10 slots extras de casa/terreno',
-            'Bônus de 75% em dinheiro do servidor',
-            'Cosméticos exclusivos e /nick',
-            'Suporte prioritário no Discord'
         ]
     }
 ];
@@ -197,26 +170,22 @@ function renderizarTags() {
     grid.innerHTML = TAGS.map(tag => `
         <div class="tag-card ${tag.popular ? 'destaque' : ''}" style="--tag-color: ${tag.color}">
             ${tag.popular ? '<span class="tag-popular">MAIS VENDIDA</span>' : ''}
-            <div class="tag-icon">${tag.icon}</div>
-            <div class="tag-name">${tag.name}</div>
-            <div class="tag-display">Ex: ${tag.display} SeuNick</div>
+            <div class="tag-badge ${tag.badgeClass}">${tag.name}</div>
+            <div class="tag-name">Tag ${tag.name}</div>
+            <div class="tag-display">Ex: [${tag.name}] SeuNick</div>
             <div class="tag-price">R$ ${tag.price} <span>/ pagamento único</span></div>
             <ul class="tag-benefits">
                 ${tag.benefits.map(b => `<li>${b}</li>`).join('')}
             </ul>
-            <button class="btn-buy" data-tag="${tag.id}">Comprar ${tag.name}</button>
+            <button class="btn-buy" data-tag="${tag.id}">Pedir ${tag.name} no Discord 💜</button>
         </div>
     `).join('');
 
     grid.querySelectorAll('.btn-buy').forEach(btn => {
         btn.addEventListener('click', () => {
             const tag = TAGS.find(t => t.id === btn.dataset.tag);
-            if (tag.checkoutUrl) {
-                window.location.href = tag.checkoutUrl;
-            } else {
-                mostrarToast(`💎 Checkout da tag ${tag.name} ainda não configurado!`);
-                console.info(`Configure o link de pagamento da tag ${tag.name} no array TAGS em script.js`);
-            }
+            mostrarToast(`Abra um ticket no Discord para pedir a tag ${tag.name}!`);
+            window.open(DISCORD_URL, '_blank', 'noopener,noreferrer');
         });
     });
 }
