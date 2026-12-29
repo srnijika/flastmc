@@ -115,7 +115,7 @@ async function atualizarStatus() {
             statusText.textContent = 'ONLINE';
             motdEl.textContent = stripMinecraftFormatting(
                 Array.isArray(data.motd?.clean) ? data.motd.clean.join(' ') : data.motd?.clean
-            ) || 'Bem-vindo ao FlastMC!';
+            ) || 'Eventos • Practice • Semi Anarquia';
             versionEl.textContent = 'Versão: ' + (data.version || 'Java Edition');
         } else {
             playersEl.textContent = '0';

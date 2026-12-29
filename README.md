@@ -3,6 +3,11 @@
 Site do servidor de Minecraft **FlastMC** (`flastmc.xyz`), publicado com GitHub Pages em:
 https://srnijika.github.io/flastmc/
 
+## Modos de jogo
+- **Eventos** — competições, sorteios e recompensas
+- **Practice** — duelos, arenas e ranking de PvP
+- **Semi Anarquia** — liberdade para construir e dominar com anti-cheat
+
 ## Recursos
 - **Contador de players em tempo real** via `api.mcsrvstat.us/3/flastmc.xyz` (fallback: `mcapi.us`), atualizado a cada 30 segundos
 - **Status online/offline**, MOTD e versão do servidor

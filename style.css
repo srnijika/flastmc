@@ -459,9 +459,14 @@ section {
 
 .sobre-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    margin-top: 44px;
+    margin-top: 40px;
+}
+
+.destaques {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
 }
 
 .sobre-item {
