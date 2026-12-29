@@ -9,7 +9,7 @@ https://srnijika.github.io/flastmc/
 - **Semi Anarquia** — liberdade para construir e dominar com anti-cheat
 
 ## Recursos
-- **Contador de players em tempo real** via `api.mcsrvstat.us/3/flastmc.xyz` (fallback: `mcapi.us`), atualizado a cada 30 segundos
+- **Contador de players em tempo real** via `api.mcstatus.io/v2/status/java/flastmc.xyz` (fallbacks: `mcsrvstat.us` e `mcapi.us`), atualizado a cada 15 segundos, com lista de jogadores online e vagas
 - **Status online/offline**, MOTD e versão do servidor
 - **Botão de copiar IP** no menu, no hero e no card de status
 - **Loja de tags** (VIP, VIP+, MVP, LENDÁRIO) com lista de benefícios e preços
