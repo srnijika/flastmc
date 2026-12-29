@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlastMC | Servidor de Minecraft</title>
+    <meta name="description" content="Jogue no FlastMC! IP: flastmc.xyz. Veja os players online e compre tags VIP, MVP e muito mais.">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <img src="logo.png" alt="Logo FlastMC" class="nav-logo-img">
+                <span>Flast<span class="accent">MC</span></span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#loja">Loja</a></li>
+                <li><a href="#discord">Discord</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-copy-ip" onclick="copiarIP(this)">
+                    <span>flastmc.xyz</span>
+                    <span class="copy-icon">📋</span>
+                </button>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero / Status -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="container hero-inner">
+            <div class="hero-copy">
+                <div class="badge">🔥 LANÇAMENTO EM BREVE</div>
+                <h1>Bem-vindo ao <span class="accent">FlastMC</span></h1>
+                <p class="hero-desc">Um novo servidor de Minecraft com modos de jogo únicos, comunidade ativa e tags exclusivas. Entre agora e faça parte da história!</p>
+                <div class="hero-actions">
+                    <button class="btn-primary" onclick="copiarIP(this)">
+                        <span class="btn-label">Copiar IP</span>
+                        <strong>flastmc.xyz</strong>
+                    </button>
+                    <a href="#loja" class="btn-secondary">Ver Tags</a>
+                </div>
+            </div>
+
+            <div class="status-card">
+                <div class="status-card-header">
+                    <span class="status-title">STATUS DO SERVIDOR</span>
+                    <span class="status-badge" id="status-indicator">
+                        <span class="status-dot"></span>
+                        <span id="status-text">Verificando...</span>
+                    </span>
+                </div>
+                <div class="status-card-body">
+                    <img src="logo.png" alt="FlastMC" class="status-logo">
+                    <div class="players-counter">
+                        <span class="players-number" id="players-online">--</span>
+                        <span class="players-label">jogando agora</span>
+                    </div>
+                    <div class="motd" id="server-motd">Carregando mensagem do servidor...</div>
+                    <button class="ip-field" onclick="copiarIP(this)">
+                        <span class="ip-label">IP</span>
+                        <span class="ip-value">flastmc.xyz</span>
+                        <span class="copy-icon">📋</span>
+                    </button>
+                    <div class="status-meta">
+                        <span id="server-version">Java Edition</span>
+                        <span id="last-update">Atualizado agora</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="sobre">
+        <div class="container">
+            <h2 class="section-title">Por que jogar no <span class="accent">FlastMC</span>?</h2>
+            <div class="sobre-grid">
+                <div class="sobre-item">
+                    <div class="icon">⚔️</div>
+                    <h3>Modos de Jogo</h3>
+                    <p>Survival, PvP, minigames e eventos especiais pensados para divertir a comunidade.</p>
+                </div>
+                <div class="sobre-item">
+                    <div class="icon">⚡</div>
+                    <h3>Alta Performance</h3>
+                    <p>Hardware dedicado e proteção contra DDoS para você jogar sem travamentos.</p>
+                </div>
+                <div class="sobre-item">
+                    <div class="icon">💎</div>
+                    <h3>Tags & Benefícios</h3>
+                    <p>Compre tags VIP, MVP e Lendário com vantagens exclusivas no servidor.</p>
+                </div>
+                <div class="sobre-item">
+                    <div class="icon">🎉</div>
+                    <h3>Eventos & Sorteios</h3>
+                    <p>Sorteios, campanhas e recompensas para quem joga e apoia o servidor.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loja / Tags -->
+    <section id="loja" class="loja">
+        <div class="container">
+            <h2 class="section-title">Loja de <span class="accent">Tags</span></h2>
+            <p class="section-subtitle">Destaque-se no chat e desbloqueie benefícios exclusivos apoian­do o FlastMC.</p>
+
+            <div class="tags-grid" id="tags-grid">
+                <!-- Tags geradas pelo script.js -->
+            </div>
+
+            <p class="loja-aviso">⚠️ Compras simuladas para demonstração. Insira o link do seu checkout (Mercado Pago, PayPal, Stripe etc.) em <code>script.js</code> para ativar os pagamentos reais.</p>
+        </div>
+    </section>
+
+    <!-- Discord -->
+    <section id="discord" class="discord-cta">
+        <div class="container discord-inner">
+            <div class="discord-text">
+                <h2>Entre na nossa <span class="accent">comunidade</span></h2>
+                <p>Fique por dentro dos lançamentos, eventos, novidades e converse com outros jogadores.</p>
+            </div>
+            <a href="#" class="btn-primary" id="discord-link">Entrar no Discord</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <img src="logo.png" alt="FlastMC" class="footer-logo-img">
+                <span>Flast<span class="accent">MC</span></span>
+                <p>IP: <strong>flastmc.xyz</strong></p>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Início</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#loja">Loja</a>
+                <a href="#discord">Discord</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 FlastMC. Não afiliado à Mojang ou Microsoft.</p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast">IP copiado! ✔</div>
+    <script src="script.js"></script>
+</body>
+</html>
