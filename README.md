@@ -1,0 +1,37 @@
+# FlastMC — Site Oficial
+
+Site do servidor de Minecraft **FlastMC** (`flastmc.xyz`), publicado com GitHub Pages em:
+https://srnijika.github.io/flastmc/
+
+## Recursos
+- **Contador de players em tempo real** via `api.mcsrvstat.us/3/flastmc.xyz` (fallback: `mcapi.us`), atualizado a cada 30 segundos
+- **Status online/offline**, MOTD e versão do servidor
+- **Botão de copiar IP** no menu, no hero e no card de status
+- **Loja de tags** (VIP, VIP+, MVP, LENDÁRIO) com lista de benefícios e preços
+- **Link do Discord**, layout responsivo e logo oficial
+
+## Como configurar
+
+Todas as configurações ficam no topo de `script.js`:
+
+1. **Links de pagamento das tags**: no array `TAGS`, substitua `checkoutUrl: null` pelo link real do seu checkout (Mercado Pago, PayPal, Stripe, etc.):
+   ```js
+   checkoutUrl: 'https://seu-link-de-pagamento.com/vip',
+   ```
+2. **Discord**: já configurado em `DISCORD_URL`.
+3. **Preços, nomes e benefícios**: edite diretamente cada objeto do array `TAGS`.
+
+## Publicar alterações
+```bash
+git add .
+git commit -m "sua alteração"
+git push origin main
+```
+O GitHub Pages atualiza automaticamente em ~1 minuto.
+
+## Domínio próprio (opcional)
+Se quiser acessar o site por `flastmc.xyz` (ou `site.flastmc.xyz`):
+- Crie um arquivo `CNAME` na raiz com o domínio desejado, e
+- Configure o registro DNS (CNAME ou A) no provedor do domínio.
+
+> Atenção: se `flastmc.xyz` já aponta para o IP do servidor de Minecraft via registro `A`, use um subdomínio como `site.flastmc.xyz` para o site, ou configure registros `SRV` (`_minecraft._tcp.flastmc.xyz`) para liberar o domínio raiz para o site.
