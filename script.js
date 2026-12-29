@@ -82,7 +82,7 @@ const TAGS = [
     }
 ];
 
-const DISCORD_URL = '#'; // Coloque o convite do Discord aqui
+const DISCORD_URL = 'https://discord.gg/GhzZVyDgCE';
 
 // ============================================================
 //  CONTADOR DE PLAYERS (API pública mcsrvstat.us)
